@@ -19,12 +19,7 @@ exports.tippxc = {
     paytxfee,
   process: async function (bot, msg, suffix) {
     let tipper = msg.author.id.replace('!', ''),
-      words = msg.content
-        .trim()
-        .split(' ')
-        .filter(function (n) {
-          return n !== '';
-        }),
+      words = msg.content.match(/\S+/g) || [], // ⚡ Bolt: Optimize token extraction to avoid intermediate array allocations
       subcommand = words.length >= 2 ? words[1] : 'help',
       helpmsg =
         '__**Phoenixcoin (PXC) Tipper**__\nTransaction Fees: **' +
