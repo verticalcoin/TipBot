@@ -71,7 +71,7 @@ function doBalance(message, tipper) {
     if (err) {
       message
         .reply('Error getting Vertical (VTL) balance.')
-        .then((message) => message.delete(10000));
+        .then((message) => message.delete(10000).catch(() => {}));
     } else {
       message.channel.send({
         embed: {
@@ -101,7 +101,7 @@ function doDeposit(message, tipper) {
     if (err) {
       message
         .reply('Error getting your Vertical (VTL) deposit address.')
-        .then((message) => message.delete(10000));
+        .then((message) => message.delete(10000).catch(() => {}));
     } else {
       message.channel.send({
         embed: {
@@ -138,7 +138,7 @@ function doWithdraw(message, tipper, words, helpmsg) {
   if (amount === null) {
     message
       .reply("I don't know how to withdraw that much Vertical (VTL)...")
-      .then((message) => message.delete(10000));
+      .then((message) => message.delete(10000).catch(() => {}));
     return;
   }
 
@@ -146,7 +146,7 @@ function doWithdraw(message, tipper, words, helpmsg) {
     if (err) {
       message
         .reply('Error getting Vertical (VTL) balance.')
-        .then((message) => message.delete(10000));
+        .then((message) => message.delete(10000).catch(() => {}));
     } else {
       if (Number(amount) + Number(paytxfee) > Number(balance)) {
         message.channel.send(
@@ -158,7 +158,11 @@ function doWithdraw(message, tipper, words, helpmsg) {
       }
       vtl.sendFrom(tipper, address, Number(amount), function (err, txId) {
         if (err) {
-          message.reply(err.message).then((message) => message.delete(10000));
+          // Security: Log RPC error internally and return generic error to prevent info leakage
+          console.error(err);
+          message
+            .reply('An error occurred with the transaction.')
+            .then((m) => m.delete(10000).catch(() => {}));
         } else {
           message.channel.send({
             embed: {
@@ -217,7 +221,7 @@ function doTip(bot, message, tipper, words, helpmsg) {
   if (amount === null) {
     message
       .reply("I don't know how to tip that much Vertical (VTL)...")
-      .then((message) => message.delete(10000));
+      .then((message) => message.delete(10000).catch(() => {}));
     return;
   }
 
@@ -225,7 +229,7 @@ function doTip(bot, message, tipper, words, helpmsg) {
     if (err) {
       message
         .reply('Error getting Vertical (VTL) balance.')
-        .then((message) => message.delete(10000));
+        .then((message) => message.delete(10000).catch(() => {}));
     } else {
       if (Number(amount) + Number(paytxfee) > Number(balance)) {
         message.channel.send(
@@ -239,7 +243,7 @@ function doTip(bot, message, tipper, words, helpmsg) {
       if (!message.mentions.users.first()) {
         message
           .reply('Sorry, I could not find a user in your tip...')
-          .then((message) => message.delete(10000));
+          .then((message) => message.delete(10000).catch(() => {}));
         return;
       }
       if (message.mentions.users.first().id) {
@@ -254,7 +258,7 @@ function doTip(bot, message, tipper, words, helpmsg) {
       } else {
         message
           .reply('Sorry, I could not find a user in your tip...')
-          .then((message) => message.delete(10000));
+          .then((message) => message.delete(10000).catch(() => {}));
       }
     }
   });
@@ -263,7 +267,11 @@ function doTip(bot, message, tipper, words, helpmsg) {
 function sendVTL(bot, message, tipper, recipient, amount, privacyFlag) {
   getAddress(recipient.toString(), function (err, address) {
     if (err) {
-      message.reply(err.message).then((message) => message.delete(10000));
+      // Security: Log RPC error internally and return generic error to prevent info leakage
+      console.error(err);
+      message
+        .reply('An error occurred with the transaction.')
+        .then((m) => m.delete(10000).catch(() => {}));
     } else {
       vtl.sendFrom(
         tipper,
@@ -274,7 +282,11 @@ function sendVTL(bot, message, tipper, recipient, amount, privacyFlag) {
         null,
         function (err, txId) {
           if (err) {
-            message.reply(err.message).then((message) => message.delete(10000));
+            // Security: Log RPC error internally and return generic error to prevent info leakage
+            console.error(err);
+            message
+              .reply('An error occurred with the transaction.')
+              .then((m) => m.delete(10000).catch(() => {}));
           } else {
             if (privacyFlag) {
               let userProfile = message.guild.members.get(recipient); // ⚡ Bolt: O(1) direct ID lookup vs O(N) linear search;
@@ -347,7 +359,7 @@ function sendVTL(bot, message, tipper, recipient, amount, privacyFlag) {
                 },
               });
               if (message.content.startsWith('!tipvtl private ')) {
-                message.delete(1000); //Supposed to delete message
+                message.delete(1000).catch(() => {}); //Supposed to delete message
               }
             } else {
               message.channel.send({
