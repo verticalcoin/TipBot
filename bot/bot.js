@@ -189,8 +189,10 @@ function checkMessageForCommand(msg, isEdit) {
       } catch (e) {
         var msgTxt = 'command ' + cmdTxt + ' failed :(';
         var linebreak = '\n-------------------------------------------------\n';
+        /* 🛡️ Sentinel: Stack trace shouldn't be exposed */
         if (config.debug) {
-          msgTxt += '\n' + e.stack;
+          console.error(e.stack);
+          // No longer append e.stack to msgTxt
         }
         var time = moment()
           .tz('America/Los_Angeles')

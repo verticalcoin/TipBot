@@ -1,0 +1,4 @@
+## 2025-02-15 - [Prevent RPC and Stack Trace Information Leakage]
+**Vulnerability:** The application was replying directly to Discord users with the contents of `err.message` from failed coin RPC calls (`message.reply(err.message)`). Additionally, stack traces were being appended to bot log channels if `config.debug` was true.
+**Learning:** Replying to users with internal error details exposes potential system or application state. The `err.message` from RPC commands can contain paths, sensitive information, or internal structure details. Stack traces can also reveal internal directory structures.
+**Prevention:** Instead of exposing `err.message` or `e.stack` to users or non-secure environments, log the exact errors internally using `console.error` and return generic, non-leaking messages to end users (e.g., "An internal error occurred. Please try again later.").
