@@ -1,0 +1,4 @@
+## 2024-06-03 - [Fix sensitive info leak in error handling]
+**Vulnerability:** The TipBot passes internal raw RPC error messages (like from bitcoind-rpc when sending transactions or looking up addresses) directly back to Discord users via `message.reply(err.message)`. This can leak sensitive internal state, network configurations, or detailed stack traces to the public.
+**Learning:** Always ensure error handling does not expose internal node or server errors directly to the client. This is a common pattern in the tipper modules where `err.message` from RPC client was sent back blindly.
+**Prevention:** Catch all unhandled exceptions and RPC errors. Log the complete error internally using `console.error(err)` and respond to users with a generic, non-sensitive message such as "An error occurred while processing your transaction."
