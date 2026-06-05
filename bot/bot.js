@@ -190,7 +190,7 @@ function checkMessageForCommand(msg, isEdit) {
         var msgTxt = 'command ' + cmdTxt + ' failed :(';
         var linebreak = '\n-------------------------------------------------\n';
         if (config.debug) {
-          msgTxt += '\n' + e.stack;
+          console.error(e.stack);
         }
         var time = moment()
           .tz('America/Los_Angeles')
