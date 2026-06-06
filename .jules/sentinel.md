@@ -1,0 +1,5 @@
+
+## 2025-02-28 - Information Leakage via RPC Error Messages and Stack Traces
+**Vulnerability:** Internal RPC error messages (`err.message`) and internal error stack traces (`e.stack`) were being exposed directly to Discord users and in the Discord log channel. This could leak sensitive information, such as server file paths, internal network structure, or internal database/daemon state.
+**Learning:** Returning unhandled or low-level error details to untrusted users directly is a security risk. In `bot.js`, the `e.stack` was appended to messages sent to the moderation channel which might leak paths, and in `bot/modules/*Tipper.js`, `err.message` from RPC connections was sent directly via `message.reply()`.
+**Prevention:** Always log full error details internally (e.g., using `console.error()`) for debugging purposes, but return a generic, non-revealing error message (e.g., "An internal error occurred.") to users. Do not pass stack traces to external logging systems that are accessible to users.
