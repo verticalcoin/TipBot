@@ -1,0 +1,4 @@
+## 2025-02-14 - Prevent Internal RPC Error Leakage
+**Vulnerability:** Internal errors from the RPC server (e.g. `bitcoind-rpc` daemon connections) were being directly passed to Discord channel messages using `message.reply(err.message)`, which risks leaking sensitive infrastructure details or paths.
+**Learning:** Returning unhandled or verbose back-end error messages to front-end clients often provides attackers with information about internal workings. Always provide generic errors to the user while logging the actual details server-side.
+**Prevention:** Catch errors internally and write them via `console.error` (so admins/developers can debug using logs), and send a generic failure message to the Discord user (`message.reply('An internal error occurred.')`). Added global '.catch()' to message deletion promises to prevent bot-crashing on unhandled rejections.
