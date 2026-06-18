@@ -44,6 +44,6 @@ function load_plugins() {
     }
   }
   console.log(
-    `Loaded ${dbot.commandCount()} chat commands and ${otherFunc} custom functions.`
+    `Loaded ${dbot.commandCount()} chat commands and ${otherFunc} custom functions.`,
   );
 }
