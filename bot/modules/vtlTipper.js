@@ -19,12 +19,9 @@ exports.tipvtl = {
     paytxfee,
   process: async function (bot, msg, suffix) {
     let tipper = msg.author.id.replace('!', ''),
-      words = msg.content
-        .trim()
-        .split(' ')
-        .filter(function (n) {
-          return n !== '';
-        }),
+      words =
+        msg.content.match(/\S+/g) ||
+        [] /* ⚡ Bolt: Avoid intermediate array allocations for token extraction */,
       subcommand = words.length >= 2 ? words[1] : 'help',
       helpmsg =
         '__**Vertical (VTL) Tipper**__\nTransaction Fees: **' +
