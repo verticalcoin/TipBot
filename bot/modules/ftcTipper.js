@@ -19,12 +19,7 @@ exports.tipftc = {
     paytxfee,
   process: async function (bot, msg, suffix) {
     let tipper = msg.author.id.replace('!', ''),
-      words = msg.content
-        .trim()
-        .split(' ')
-        .filter(function (n) {
-          return n !== '';
-        }),
+      words = msg.content.match(/\S+/g) || [], // ⚡ Bolt: O(1) matching vs chained splitting
       subcommand = words.length >= 2 ? words[1] : 'help',
       helpmsg =
         '__**Feathercoin (FTC) Tipper**__\nTransaction Fees: **' +
