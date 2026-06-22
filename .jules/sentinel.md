@@ -1,0 +1,4 @@
+## 2024-06-22 - Prevent Internal Stack Trace Leakage to Discord Channels
+**Vulnerability:** The application was exposing full internal stack traces (`e.stack`) directly to a Discord channel message when a command failed and `config.debug` was enabled.
+**Learning:** Error details, particularly stack traces, often contain absolute file paths, module versions, and internal infrastructure context. Sending these to external services like Discord, even in moderation channels, constitutes sensitive information disclosure.
+**Prevention:** Never append `error.stack` or raw error objects to externally transmitted messages. Always log full error details internally (e.g., `console.error`) where they can be accessed via secure logs, and send only generic, safe error messages to external users or channels.
