@@ -1,0 +1,4 @@
+## 2024-06-23 - Prevent Stack Trace Leakage in Error Logs
+**Vulnerability:** Discord command error handling appended stack traces to log messages when `config.debug` was true, exposing server file paths and internal execution details to the Discord moderation channel.
+**Learning:** Developers often output raw error objects or stack traces to debug channels, underestimating the risk of path leakage. The environment was configured to log errors to a Discord channel directly, mixing internal logs with external presentation.
+**Prevention:** Always log detailed execution failures and stack traces internally (e.g., using `console.error`) rather than broadcasting them via external APIs (Discord, HTTP responses). Keep user-facing/external debug messages generic.
