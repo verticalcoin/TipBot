@@ -19,12 +19,8 @@ exports.tipufo = {
     paytxfee,
   process: async function (bot, msg, suffix) {
     let tipper = msg.author.id.replace('!', ''),
-      words = msg.content
-        .trim()
-        .split(' ')
-        .filter(function (n) {
-          return n !== '';
-        }),
+      // ⚡ Bolt: Use Regex for token extraction to avoid intermediate array allocations
+      words = msg.content.match(/\S+/g) || [],
       subcommand = words.length >= 2 ? words[1] : 'help',
       helpmsg =
         '__**Uniform Fiscal Object (UFO) Tipper**__\nTransaction Fees: **' +
