@@ -143,7 +143,9 @@ function doWithdraw(message, tipper, words, helpmsg) {
       }
       ltc.sendFrom(tipper, address, Number(amount), function(err, txId) {
         if (err) {
-          message.reply(err.message).then(message => message.delete(10000));
+          console.error(err);
+          // 🛡️ Sentinel: Securely log internal error
+          message.reply("An error occurred during the transaction. Please try again later.").then((msg) => msg.delete(10000).catch(() => {})); // 🛡️ Sentinel: Avoid leaking RPC error details
         } else {
         message.channel.send({embed:{
         title: '**:outbox_tray::money_with_wings::moneybag:Litecoin (LTC) Transaction Completed!:moneybag::money_with_wings::outbox_tray:**',
@@ -228,11 +230,15 @@ function doTip(bot, message, tipper, words, helpmsg) {
 function sendLTC(bot, message, tipper, recipient, amount, privacyFlag) {
   getAddress(recipient.toString(), function(err, address) {
     if (err) {
-      message.reply(err.message).then(message => message.delete(10000));
+      console.error(err);
+          // 🛡️ Sentinel: Securely log internal error
+          message.reply("An error occurred during the transaction. Please try again later.").then((msg) => msg.delete(10000).catch(() => {})); // 🛡️ Sentinel: Avoid leaking RPC error details
     } else {
           ltc.sendFrom(tipper, address, Number(amount), 1, null, null, function(err, txId) {
               if (err) {
-                message.reply(err.message).then(message => message.delete(10000));
+                console.error(err);
+          // 🛡️ Sentinel: Securely log internal error
+          message.reply("An error occurred during the transaction. Please try again later.").then((msg) => msg.delete(10000).catch(() => {})); // 🛡️ Sentinel: Avoid leaking RPC error details
               } else {
                 if (privacyFlag) {
                   let userProfile = message.guild.members.get(recipient) // ⚡ Bolt: O(1) direct ID lookup vs O(N) linear search;
