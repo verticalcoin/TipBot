@@ -1,0 +1,4 @@
+## 2026-07-06 - Prevent Information Leakage in RPC Errors
+**Vulnerability:** Internal RPC error messages (e.g. from bitcoind-rpc) were being exposed directly to users via `message.reply(err.message)` when a transaction failed. This can leak sensitive internal information (like network details, specific failure reasons, or connection paths).
+**Learning:** Error messages from internal components like RPC daemon wrappers often contain details not intended for users. The bot needs to handle these errors internally (logging them for debug purposes) and return a generic error message to the user.
+**Prevention:** Replaced `message.reply(err.message)` with `console.error(err); message.reply('An internal error occurred. Please try again later.')` across all tipbot modules to ensure users only see safe error messages.
