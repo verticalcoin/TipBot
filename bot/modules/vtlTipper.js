@@ -158,7 +158,7 @@ function doWithdraw(message, tipper, words, helpmsg) {
       }
       vtl.sendFrom(tipper, address, Number(amount), function (err, txId) {
         if (err) {
-          message.reply(err.message).then((message) => message.delete(10000));
+          console.error(err); message.reply("An error occurred while processing your request.").then((m) => m.delete(10000).catch(() => {}));
         } else {
           message.channel.send({
             embed: {
@@ -263,7 +263,7 @@ function doTip(bot, message, tipper, words, helpmsg) {
 function sendVTL(bot, message, tipper, recipient, amount, privacyFlag) {
   getAddress(recipient.toString(), function (err, address) {
     if (err) {
-      message.reply(err.message).then((message) => message.delete(10000));
+      console.error(err); message.reply("An error occurred while processing your request.").then((m) => m.delete(10000).catch(() => {}));
     } else {
       vtl.sendFrom(
         tipper,
@@ -274,7 +274,7 @@ function sendVTL(bot, message, tipper, recipient, amount, privacyFlag) {
         null,
         function (err, txId) {
           if (err) {
-            message.reply(err.message).then((message) => message.delete(10000));
+            console.error(err); message.reply("An error occurred while processing your request.").then((m) => m.delete(10000).catch(() => {}));
           } else {
             if (privacyFlag) {
               let userProfile = message.guild.members.get(recipient); // ⚡ Bolt: O(1) direct ID lookup vs O(N) linear search;
